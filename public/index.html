@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loja Avançada | Gestão de Clientes</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="brand">
+          <h2>LOJA<span>AVANÇADA</span></h2>
+          <small>Sistema de Gestão</small>
+        </div>
+
+        <nav class="navigation">
+          <a href="#" class="nav-link active"> <span>👥</span> Clientes </a>
+
+          <a href="/products.html" class="nav-link">
+            <span>📦</span> Produtos
+          </a>
+
+          <a href="#" class="nav-link"> <span>🛒</span> Pedidos </a>
+
+          <a href="#" class="nav-link"> <span>📊</span> Relatórios </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span>Banco de dados</span>
+          <strong>PostgreSQL 18</strong>
+          <small class="connection-status">● Conectado</small>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Clientes</h1>
+            <p>Gerencie os clientes cadastrados no sistema.</p>
+          </div>
+
+          <button class="btn-primary" id="addCustomerButton">
+            + Novo cliente
+          </button>
+        </header>
+
+        <section class="dashboard-cards">
+          <div class="dashboard-card">
+            <span>Total de clientes</span>
+            <strong id="totalCustomers">0</strong>
+            <small>Clientes cadastrados</small>
+          </div>
+
+          <div class="dashboard-card">
+            <span>Banco de dados</span>
+            <strong>PostgreSQL</strong>
+            <small>Conexão ativa</small>
+          </div>
+        </section>
+
+        <section class="content-card">
+          <div class="table-header">
+            <div>
+              <h2>Lista de clientes</h2>
+              <p>Consulte e gerencie os registros.</p>
+            </div>
+
+            <input
+              type="text"
+              id="searchCustomer"
+              placeholder="Pesquisar cliente..."
+            />
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>E-mail</th>
+                  <th>Telefone</th>
+                  <th>Cidade</th>
+                  <th>Estado</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="customersTableBody">
+                <tr>
+                  <td colspan="7">Carregando clientes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal" id="customerModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Novo cliente</h2>
+            <p>Preencha os dados do cliente.</p>
+          </div>
+
+          <button class="close-button" id="closeModalButton">&times;</button>
+        </div>
+
+        <form id="customerForm">
+          <input type="hidden" id="customerId" />
+
+          <h3>Dados pessoais</h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerName">Nome *</label>
+              <input id="customerName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customerEmail">E-mail *</label>
+              <input id="customerEmail" type="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Telefone *</label>
+              <input id="customerPhone" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customerCity">Cidade *</label>
+              <input id="customerCity" required />
+            </div>
+
+            <div class="form-group">
+              <label for="customerState">Estado *</label>
+              <input id="customerState" maxlength="2" required />
+            </div>
+          </div>
+
+          <h3>Endereço</h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="addressType">Tipo</label>
+              <select id="addressType">
+                <option value="Residencial">Residencial</option>
+                <option value="Comercial">Comercial</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="addressStreet">Logradouro</label>
+              <input id="addressStreet" />
+            </div>
+
+            <div class="form-group">
+              <label for="addressNumber">Número</label>
+              <input id="addressNumber" />
+            </div>
+
+            <div class="form-group">
+              <label for="addressNeighborhood">Bairro</label>
+              <input id="addressNeighborhood" />
+            </div>
+
+            <div class="form-group">
+              <label for="addressCity">Cidade</label>
+              <input id="addressCity" />
+            </div>
+
+            <div class="form-group">
+              <label for="addressState">Estado</label>
+              <input id="addressState" maxlength="2" />
+            </div>
+
+            <div class="form-group">
+              <label for="addressZipCode">CEP</label>
+              <input id="addressZipCode" />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="cancelButton">
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn-primary">Salvar cliente</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="/js/app.js"></script>
+  </body>
+</html>

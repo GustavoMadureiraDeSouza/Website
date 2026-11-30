@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loja Avançada | Gestão de Produtos</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand">
+          <h2>LOJA<span>AVANÇADA</span></h2>
+          <small>Sistema de Gestão</small>
+        </div>
+
+        <nav class="navigation">
+          <a href="/" class="nav-link"> <span>👥</span> Clientes </a>
+
+          <a href="/products.html" class="nav-link active">
+            <span>📦</span> Produtos
+          </a>
+
+          <a href="#" class="nav-link"> <span>🛒</span> Pedidos </a>
+
+          <a href="#" class="nav-link"> <span>📊</span> Relatórios </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span>Banco de dados</span>
+          <strong>PostgreSQL 18</strong>
+          <small class="connection-status">● Conectado</small>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="topbar">
+          <div>
+            <h1>Produtos</h1>
+            <p>Gerencie os produtos cadastrados no sistema.</p>
+          </div>
+
+          <button class="btn-primary" id="addProductButton">
+            + Novo produto
+          </button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="dashboard-cards">
+          <div class="dashboard-card">
+            <span>Total de produtos</span>
+            <strong id="totalProducts">0</strong>
+            <small>Produtos cadastrados</small>
+          </div>
+
+          <div class="dashboard-card">
+            <span>Produtos ativos</span>
+            <strong id="activeProducts">0</strong>
+            <small>Disponíveis no sistema</small>
+          </div>
+
+          <div class="dashboard-card">
+            <span>Estoque baixo</span>
+            <strong id="lowStockProducts">0</strong>
+            <small>Abaixo do estoque mínimo</small>
+          </div>
+        </section>
+
+        <!-- PRODUCT TABLE -->
+        <section class="content-card">
+          <div class="table-header">
+            <div>
+              <h2>Lista de produtos</h2>
+              <p>Consulte e gerencie os produtos cadastrados.</p>
+            </div>
+
+            <div class="product-filters">
+              <input
+                type="text"
+                id="searchProduct"
+                placeholder="Pesquisar produto..."
+              />
+
+              <select id="filterCategory">
+                <option value="">Todas as categorias</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Fornecedor</th>
+                  <th>Preço</th>
+                  <th>Estoque</th>
+                  <th>Custo</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="productsTableBody">
+                <tr>
+                  <td colspan="9">Carregando produtos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div class="modal" id="productModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 id="productModalTitle">Novo produto</h2>
+            <p>Preencha os dados do produto.</p>
+          </div>
+
+          <button class="close-button" id="closeProductModalButton">
+            &times;
+          </button>
+        </div>
+
+        <form id="productForm">
+          <input type="hidden" id="productId" />
+
+          <h3>Informações do produto</h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="productName">Nome do produto *</label>
+              <input
+                type="text"
+                id="productName"
+                placeholder="Ex: Notebook Dell"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Categoria *</label>
+              <select id="productCategory" required>
+                <option value="">Selecione uma categoria</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productSupplier">Fornecedor *</label>
+              <select id="productSupplier" required>
+                <option value="">Selecione um fornecedor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productPrice">Preço de venda (R$) *</label>
+              <input
+                type="number"
+                id="productPrice"
+                min="0"
+                step="0.01"
+                placeholder="0,00"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productUnit">Unidade *</label>
+              <input
+                type="text"
+                id="productUnit"
+                placeholder="Ex: UN, KG, CX"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productStatus">Situação *</label>
+              <select id="productStatus" required>
+                <option value="true">Ativo</option>
+                <option value="false">Inativo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              id="cancelProductButton"
+            >
+              Cancelar
+            </button>
+
+            <button type="submit" class="btn-primary">Salvar produto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="notification"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="/js/products.js"></script>
+  </body>
+</html>
